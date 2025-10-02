@@ -168,9 +168,13 @@ export const HorizontalShowcase: React.FC = () => {
     }, []);
 
     return (
-        <section className="relative bg-bento-bg-light dark:bg-bento-bg-dark">
+        <section className="relative bg-gradient-to-br from-bento-bg-light to-white dark:from-bento-bg-dark dark:to-gray-900 overflow-hidden">
             <div 
-                className="absolute inset-0 opacity-40 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#3C3C3B_1px,transparent_1px)] [background-size:16px_16px]"
+                className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_70%_30%,rgba(99,102,241,0.1),transparent_50%)] dark:bg-[radial-gradient(circle_at_70%_30%,rgba(129,140,248,0.1),transparent_50%)]"
+                aria-hidden="true"
+            ></div>
+            <div 
+                className="absolute inset-0 opacity-20 bg-[radial-gradient(#6366f1_1px,transparent_1px)] dark:bg-[radial-gradient(#818cf8_1px,transparent_1px)] [background-size:20px_20px]"
                 aria-hidden="true"
             ></div>
             <div ref={showcaseRef} style={{ height: containerHeight }} className="relative w-full">

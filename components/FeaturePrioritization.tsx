@@ -125,17 +125,17 @@ const DataCard: React.FC<DataCardProps> = ({ card, onImageUpload, onImageClear, 
     }, [isDragging, card.id, card.zoom, onPositionSet]);
 
     return (
-        <div className="relative group w-full bg-page-bg-light dark:bg-page-bg-dark rounded-xl shadow-lg dark:shadow-2xl dark:shadow-black/20 overflow-hidden transition-all duration-300 transform hover:-translate-y-1">
+        <div className="relative group w-full bg-gradient-to-br from-white to-gray-50/50 dark:from-gray-800/50 dark:to-gray-900/50 rounded-3xl shadow-xl dark:shadow-2xl dark:shadow-black/20 overflow-hidden transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-accent-light/10 border border-gray-200/50 dark:border-gray-700/50">
             <input type="file" ref={fileInputRef} onChange={handleFileChange} className="hidden" accept="image/*" />
             
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-inner-card-bg-light dark:bg-inner-card-bg-dark">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-inner-card-bg-light to-gray-100 dark:from-inner-card-bg-dark dark:to-gray-800">
                 {card.src ? (
                     <>
                         <img
                             ref={imageRef}
                             src={card.src}
                             alt={card.title}
-                            className={`w-full h-full object-cover transition-transform duration-200 select-none ${card.isAdjusting ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
+                            className={`w-full h-full object-cover transition-all duration-500 select-none ${card.isAdjusting ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                             style={{ 
                                 objectPosition: `${card.position.x}% ${card.position.y}%`,
                                 transform: `scale(${card.zoom})`,
